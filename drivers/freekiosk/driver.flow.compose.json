@@ -249,7 +249,7 @@
           "max": 100,
           "step": 1,
           "placeholder": {
-            "en": "Battery %"
+            "en": "Percentage"
           }
         }
       ]
