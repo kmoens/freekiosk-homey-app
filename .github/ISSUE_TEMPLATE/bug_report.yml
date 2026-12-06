@@ -1,0 +1,55 @@
+name: Bug report
+description: Report a problem with the FreeKiosk Homey App
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include API keys, passwords, or other credentials. Remove private information from logs and screenshots.
+  - type: input
+    id: app_version
+    attributes:
+      label: App version
+      description: The FreeKiosk Homey App version shown in Homey.
+      placeholder: 1.0.1
+    validations:
+      required: true
+  - type: input
+    id: homey_version
+    attributes:
+      label: Homey version
+      placeholder: "12.7.0"
+    validations:
+      required: true
+  - type: input
+    id: freekiosk_version
+    attributes:
+      label: FreeKiosk version
+    validations:
+      required: false
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Remove API keys, passwords, and private information before sharing.
+      render: text
+    validations:
+      required: false

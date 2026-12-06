@@ -1,0 +1,15 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Screensaver"
+  },
+  "getable": true,
+  "setable": true,
+  "uiComponent": "toggle",
+  "titleTrue": {
+    "en": "Active"
+  },
+  "titleFalse": {
+    "en": "Inactive"
+  }
+}

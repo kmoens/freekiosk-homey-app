@@ -1,0 +1,290 @@
+{
+  "id": "app.freekiosk",
+  "version": "1.0.1",
+  "compatibility": ">=12.7.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "platformLocalRequiredFeatures": [
+    "camera-streaming"
+  ],
+  "name": {
+    "en": "FreeKiosk"
+  },
+  "description": {
+    "en": "Bring your Android kiosk into your smart home and keep everyday controls within reach."
+  },
+  "brandColor": "#0173e5",
+  "tags": {
+    "en": [
+      "FreeKiosk",
+      "Android",
+      "kiosk",
+      "tablet"
+    ]
+  },
+  "category": [
+    "appliances"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Sébastien C."
+  },
+  "source": "https://github.com/seba-csts/freekiosk-homey-app",
+  "support": "https://github.com/seba-csts/freekiosk-homey-app/issues",
+  "flow": {
+    "actions": [
+      {
+        "id": "set_brightness",
+        "title": {
+          "en": "Set brightness"
+        },
+        "titleFormatted": {
+          "en": "Set brightness to [[value]]%"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Percentage"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Brightness"
+            },
+            "example": 50
+          }
+        ]
+      },
+      {
+        "id": "set_volume",
+        "title": {
+          "en": "Set volume"
+        },
+        "titleFormatted": {
+          "en": "Set volume to [[value]]%"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Volume"
+            }
+          }
+        ]
+      },
+      {
+        "id": "open_url",
+        "title": {
+          "en": "Navigate to URL"
+        },
+        "titleFormatted": {
+          "en": "Navigate to [[url]]"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "placeholder": {
+              "en": "https://example.com"
+            }
+          }
+        ]
+      },
+      {
+        "id": "reload_webview",
+        "title": {
+          "en": "Reload webview"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "screen_on",
+        "title": {
+          "en": "Turn screen on"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "screen_off",
+        "title": {
+          "en": "Turn screen off"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "reboot_device",
+        "title": {
+          "en": "Reboot device"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "lock_device",
+        "title": {
+          "en": "Lock device"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "show_toast",
+        "title": {
+          "en": "Show toast"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "text",
+            "type": "text",
+            "placeholder": {
+              "en": "Message"
+            }
+          }
+        ]
+      },
+      {
+        "id": "speak_text",
+        "title": {
+          "en": "Speak text"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "text",
+            "type": "text",
+            "placeholder": {
+              "en": "Text"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clear_cache",
+        "title": {
+          "en": "Clear webview cache"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      }
+    ],
+    "conditions": [
+      {
+        "id": "screen_is_on",
+        "title": {
+          "en": "Screen is on"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "battery_below",
+        "title": {
+          "en": "Battery level is below"
+        },
+        "titleFormatted": {
+          "en": "Battery level is below [[value]]%"
+        },
+        "args": [
+          {
+            "name": "device",
+            "type": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Battery %"
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

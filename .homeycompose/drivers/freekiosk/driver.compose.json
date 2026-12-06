@@ -1,0 +1,50 @@
+{
+  "id": "freekiosk",
+  "name": {
+    "en": "FreeKiosk Device"
+  },
+  "class": "camera",
+  "capabilities": [
+    "onoff",
+    "dim",
+    "measure_battery",
+    "measure_luminance",
+    "volume_set",
+    "battery_charging",
+    "screensaver_active",
+    "current_url",
+    "auto_brightness",
+    "reload_webview_button",
+    "wake_button",
+    "stop_audio_button",
+    "beep_button",
+    "clear_cache_button"
+  ],
+  "energy": {
+    "batteries": [
+      "INTERNAL"
+    ]
+  },
+  "images": {
+    "small": "/drivers/freekiosk/assets/images/small.png",
+    "large": "/drivers/freekiosk/assets/images/large.png",
+    "xlarge": "/drivers/freekiosk/assets/images/xlarge.png"
+  },
+  "pair": [
+    {
+      "id": "configure_device"
+    }
+  ],
+  "repair": [
+    {
+      "id": "device",
+      "template": "device",
+      "options": {
+        "title": {
+          "en": "Repair FreeKiosk device"
+        }
+      }
+    }
+  ],
+  "settings": []
+}

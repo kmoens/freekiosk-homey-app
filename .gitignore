@@ -1,0 +1,8 @@
+/env.json
+/.env
+/.env.*
+/node_modules/
+/.homeybuild/
+/assets/icons/auto_brightness.svg
+/assets/icons/battery_charging.svg
+/assets/icons/current_url.svg

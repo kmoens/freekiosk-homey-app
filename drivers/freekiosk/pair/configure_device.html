@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add FreeKiosk device</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 16px;
+      color: var(--homey-text-color, #222);
+      font-family: var(--homey-font-family, sans-serif);
+    }
+
+    form {
+      display: grid;
+      gap: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #bbb;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 8px;
+      color: #fff;
+      background: #00a3e0;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    #error {
+      color: #b00020;
+    }
+  </style>
+</head>
+<body>
+  <form id="device-form">
+    <label>
+      Device IP address
+      <input name="ip" type="text" inputmode="url" placeholder="192.168.1.100" required>
+    </label>
+
+    <label>
+      Port
+      <input name="port" type="number" min="1" max="65535" value="8080" required>
+    </label>
+
+    <label>
+      API key (optional)
+      <input name="apiKey" type="password" autocomplete="off">
+    </label>
+
+    <label>
+      Refresh rate (seconds)
+      <input name="refreshRate" type="number" min="5" max="3600" value="60" required>
+    </label>
+
+    <label>
+      Camera stream URL (optional)
+      <input name="cameraStreamUrl" type="url" inputmode="url" placeholder="https://example.com/api/camera/stream">
+    </label>
+
+    <p id="error" role="alert" hidden></p>
+    <button id="submit-button" type="submit">Connect and add device</button>
+  </form>
+
+  <script>
+    const form = document.getElementById('device-form');
+    const submitButton = document.getElementById('submit-button');
+    const errorMessage = document.getElementById('error');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorMessage.hidden = true;
+      submitButton.disabled = true;
+      submitButton.textContent = 'Connecting…';
+
+      const values = new FormData(form);
+      const input = {
+        ip: String(values.get('ip') || '').trim(),
+        port: Number(values.get('port')),
+        apiKey: String(values.get('apiKey') || ''),
+        refreshRate: Number(values.get('refreshRate')),
+        cameraStreamUrl: String(values.get('cameraStreamUrl') || '').trim(),
+      };
+
+      try {
+        const device = await Homey.emit('validate_config', input);
+        await Homey.createDevice(device);
+        Homey.done();
+      } catch (error) {
+        errorMessage.textContent = String(error?.message || error || 'Unable to connect to the FreeKiosk device.');
+        errorMessage.hidden = false;
+        submitButton.disabled = false;
+        submitButton.textContent = 'Connect and add device';
+      }
+    });
+  </script>
+</body>
+</html>

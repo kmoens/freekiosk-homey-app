@@ -1,0 +1,637 @@
+{
+  "_comment": "This file is generated. Please edit .homeycompose/app.json instead.",
+  "id": "app.freekiosk",
+  "version": "1.0.1",
+  "compatibility": ">=12.7.0",
+  "sdk": 3,
+  "runtime": "nodejs",
+  "platforms": [
+    "local"
+  ],
+  "platformLocalRequiredFeatures": [
+    "camera-streaming"
+  ],
+  "name": {
+    "en": "FreeKiosk"
+  },
+  "description": {
+    "en": "Bring your Android kiosk into your smart home and keep everyday controls within reach."
+  },
+  "brandColor": "#0173e5",
+  "tags": {
+    "en": [
+      "FreeKiosk",
+      "Android",
+      "kiosk",
+      "tablet"
+    ]
+  },
+  "category": [
+    "appliances"
+  ],
+  "permissions": [],
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png",
+    "xlarge": "/assets/images/xlarge.png"
+  },
+  "author": {
+    "name": "Sébastien C."
+  },
+  "source": "https://github.com/seba-csts/freekiosk-homey-app",
+  "support": "https://github.com/seba-csts/freekiosk-homey-app/issues",
+  "esm": true,
+  "flow": {
+    "conditions": [
+      {
+        "id": "screen_is_on",
+        "title": {
+          "en": "Screen is on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "battery_below",
+        "title": {
+          "en": "Battery level is below"
+        },
+        "titleFormatted": {
+          "en": "Battery level is below [[value]]%"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Battery %"
+            }
+          }
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "id": "set_brightness",
+        "title": {
+          "en": "Set brightness"
+        },
+        "titleFormatted": {
+          "en": "Set brightness to [[value]]%"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Percentage"
+            }
+          }
+        ],
+        "tokens": [
+          {
+            "name": "value",
+            "type": "number",
+            "title": {
+              "en": "Brightness"
+            },
+            "example": 50
+          }
+        ]
+      },
+      {
+        "id": "set_volume",
+        "title": {
+          "en": "Set volume"
+        },
+        "titleFormatted": {
+          "en": "Set volume to [[value]]%"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "value",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Volume"
+            }
+          }
+        ]
+      },
+      {
+        "id": "open_url",
+        "title": {
+          "en": "Navigate to URL"
+        },
+        "titleFormatted": {
+          "en": "Navigate to [[url]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "placeholder": {
+              "en": "https://example.com"
+            }
+          }
+        ]
+      },
+      {
+        "id": "reload_webview",
+        "title": {
+          "en": "Reload webview"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "screen_on",
+        "title": {
+          "en": "Turn screen on"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "screen_off",
+        "title": {
+          "en": "Turn screen off"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "reboot_device",
+        "title": {
+          "en": "Reboot device"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "lock_device",
+        "title": {
+          "en": "Lock device"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "show_toast",
+        "title": {
+          "en": "Show toast"
+        },
+        "titleFormatted": {
+          "en": "Show toast: [[text]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "text",
+            "type": "text",
+            "placeholder": {
+              "en": "Message"
+            }
+          }
+        ]
+      },
+      {
+        "id": "speak_text",
+        "title": {
+          "en": "Speak text"
+        },
+        "titleFormatted": {
+          "en": "Speak [[text]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "text",
+            "type": "text",
+            "placeholder": {
+              "en": "Text"
+            }
+          }
+        ]
+      },
+      {
+        "id": "clear_cache",
+        "title": {
+          "en": "Clear webview cache"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "launch_app",
+        "title": {
+          "en": "Launch app"
+        },
+        "titleFormatted": {
+          "en": "Launch app [[package]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "package",
+            "type": "text",
+            "placeholder": {
+              "en": "Android package name"
+            }
+          }
+        ]
+      },
+      {
+        "id": "play_audio",
+        "title": {
+          "en": "Play audio from URL"
+        },
+        "titleFormatted": {
+          "en": "Play audio from [[url]], loop [[loop]], volume [[volume]]"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          },
+          {
+            "name": "url",
+            "type": "text",
+            "placeholder": {
+              "en": "Audio URL"
+            }
+          },
+          {
+            "name": "loop",
+            "type": "checkbox",
+            "placeholder": {
+              "en": "Loop"
+            }
+          },
+          {
+            "name": "volume",
+            "type": "number",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "placeholder": {
+              "en": "Volume"
+            }
+          }
+        ]
+      },
+      {
+        "id": "screensaver_on",
+        "title": {
+          "en": "Activate screensaver"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "screensaver_off",
+        "title": {
+          "en": "Deactivate screensaver"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "wake_device",
+        "title": {
+          "en": "Wake device"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "stop_audio",
+        "title": {
+          "en": "Stop audio"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      },
+      {
+        "id": "play_beep",
+        "title": {
+          "en": "Play beep"
+        },
+        "args": [
+          {
+            "type": "device",
+            "name": "device",
+            "filter": "driver_id=freekiosk"
+          }
+        ]
+      }
+    ]
+  },
+  "drivers": [
+    {
+      "id": "freekiosk",
+      "name": {
+        "en": "FreeKiosk Device"
+      },
+      "class": "camera",
+      "capabilities": [
+        "onoff",
+        "dim",
+        "measure_battery",
+        "measure_luminance",
+        "volume_set",
+        "battery_charging",
+        "screensaver_active",
+        "current_url",
+        "auto_brightness",
+        "reload_webview_button",
+        "wake_button",
+        "stop_audio_button",
+        "beep_button",
+        "clear_cache_button"
+      ],
+      "energy": {
+        "batteries": [
+          "INTERNAL"
+        ]
+      },
+      "images": {
+        "small": "/drivers/freekiosk/assets/images/small.png",
+        "large": "/drivers/freekiosk/assets/images/large.png",
+        "xlarge": "/drivers/freekiosk/assets/images/xlarge.png"
+      },
+      "pair": [
+        {
+          "id": "configure_device"
+        }
+      ],
+      "settings": [
+        {
+          "id": "ip",
+          "type": "text",
+          "label": {
+            "en": "IP address"
+          },
+          "value": "",
+          "hint": {
+            "en": "IP address of the FreeKiosk device"
+          },
+          "highlight": true
+        },
+        {
+          "id": "port",
+          "type": "number",
+          "label": {
+            "en": "Port"
+          },
+          "value": 8080,
+          "min": 1,
+          "max": 65535,
+          "units": {
+            "en": "Port"
+          },
+          "highlight": true
+        },
+        {
+          "id": "apiKey",
+          "type": "password",
+          "label": {
+            "en": "API key"
+          },
+          "value": "",
+          "hint": {
+            "en": "Optional API key if your FreeKiosk instance requires authentication"
+          },
+          "highlight": true
+        },
+        {
+          "id": "refreshRate",
+          "type": "number",
+          "label": {
+            "en": "Refresh rate"
+          },
+          "value": 60,
+          "min": 5,
+          "max": 3600,
+          "units": {
+            "en": "seconds"
+          },
+          "highlight": true
+        },
+        {
+          "id": "cameraStreamUrl",
+          "type": "text",
+          "label": {
+            "en": "Camera stream URL"
+          },
+          "value": "",
+          "hint": {
+            "en": "Optional full URL to the camera stream, e.g. https://example.com/api/camera/stream. Leave empty to use the device's local IP and port."
+          }
+        }
+      ]
+    }
+  ],
+  "capabilities": {
+    "auto_brightness": {
+      "type": "boolean",
+      "title": {
+        "en": "Automatic brightness"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "titleTrue": {
+        "en": "Enabled"
+      },
+      "titleFalse": {
+        "en": "Disabled"
+      }
+    },
+    "battery_charging": {
+      "type": "boolean",
+      "title": {
+        "en": "Charging"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor",
+      "titleTrue": {
+        "en": "Charging"
+      },
+      "titleFalse": {
+        "en": "Not charging"
+      }
+    },
+    "beep_button": {
+      "type": "boolean",
+      "title": {
+        "en": "Play beep"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "uiQuickAction": true
+    },
+    "clear_cache_button": {
+      "type": "boolean",
+      "title": {
+        "en": "Clear cache"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "uiQuickAction": true
+    },
+    "current_url": {
+      "type": "string",
+      "title": {
+        "en": "Current URL"
+      },
+      "getable": true,
+      "setable": false,
+      "uiComponent": "sensor"
+    },
+    "reload_webview_button": {
+      "type": "boolean",
+      "title": {
+        "en": "Reload webview"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "uiQuickAction": true
+    },
+    "screensaver_active": {
+      "type": "boolean",
+      "title": {
+        "en": "Screensaver"
+      },
+      "getable": true,
+      "setable": true,
+      "uiComponent": "toggle",
+      "titleTrue": {
+        "en": "Active"
+      },
+      "titleFalse": {
+        "en": "Inactive"
+      }
+    },
+    "stop_audio_button": {
+      "type": "boolean",
+      "title": {
+        "en": "Stop audio"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "uiQuickAction": true
+    },
+    "wake_button": {
+      "type": "boolean",
+      "title": {
+        "en": "Wake device"
+      },
+      "getable": false,
+      "setable": true,
+      "uiComponent": "button",
+      "uiQuickAction": true
+    }
+  }
+}

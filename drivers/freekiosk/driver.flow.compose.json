@@ -1,0 +1,258 @@
+{
+  "actions": [
+    {
+      "id": "set_brightness",
+      "title": {
+        "en": "Set brightness"
+      },
+      "titleFormatted": {
+        "en": "Set brightness to [[value]]%"
+      },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "placeholder": {
+            "en": "Percentage"
+          }
+        }
+      ],
+      "tokens": [
+        {
+          "name": "value",
+          "type": "number",
+          "title": {
+            "en": "Brightness"
+          },
+          "example": 50
+        }
+      ]
+    },
+    {
+      "id": "set_volume",
+      "title": {
+        "en": "Set volume"
+      },
+      "titleFormatted": {
+        "en": "Set volume to [[value]]%"
+      },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "placeholder": {
+            "en": "Volume"
+          }
+        }
+      ]
+    },
+    {
+      "id": "open_url",
+      "title": {
+        "en": "Navigate to URL"
+      },
+      "titleFormatted": {
+        "en": "Navigate to [[url]]"
+      },
+      "args": [
+        {
+          "name": "url",
+          "type": "text",
+          "placeholder": {
+            "en": "https://example.com"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reload_webview",
+      "title": {
+        "en": "Reload webview"
+      }
+    },
+    {
+      "id": "screen_on",
+      "title": {
+        "en": "Turn screen on"
+      }
+    },
+    {
+      "id": "screen_off",
+      "title": {
+        "en": "Turn screen off"
+      }
+    },
+    {
+      "id": "reboot_device",
+      "title": {
+        "en": "Reboot device"
+      }
+    },
+    {
+      "id": "lock_device",
+      "title": {
+        "en": "Lock device"
+      }
+    },
+    {
+      "id": "show_toast",
+      "title": {
+        "en": "Show toast"
+      },
+      "titleFormatted": {
+        "en": "Show toast: [[text]]"
+      },
+      "args": [
+        {
+          "name": "text",
+          "type": "text",
+          "placeholder": {
+            "en": "Message"
+          }
+        }
+      ]
+    },
+    {
+      "id": "speak_text",
+      "title": {
+        "en": "Speak text"
+      },
+      "titleFormatted": {
+        "en": "Speak [[text]]"
+      },
+      "args": [
+        {
+          "name": "text",
+          "type": "text",
+          "placeholder": {
+            "en": "Text"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clear_cache",
+      "title": {
+        "en": "Clear webview cache"
+      }
+    },
+    {
+      "id": "launch_app",
+      "title": {
+        "en": "Launch app"
+      },
+      "titleFormatted": {
+        "en": "Launch app [[package]]"
+      },
+      "args": [
+        {
+          "name": "package",
+          "type": "text",
+          "placeholder": {
+            "en": "Android package name"
+          }
+        }
+      ]
+    },
+    {
+      "id": "play_audio",
+      "title": {
+        "en": "Play audio from URL"
+      },
+      "titleFormatted": {
+        "en": "Play audio from [[url]], loop [[loop]], volume [[volume]]"
+      },
+      "args": [
+        {
+          "name": "url",
+          "type": "text",
+          "placeholder": {
+            "en": "Audio URL"
+          }
+        },
+        {
+          "name": "loop",
+          "type": "checkbox",
+          "placeholder": {
+            "en": "Loop"
+          }
+        },
+        {
+          "name": "volume",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "placeholder": {
+            "en": "Volume"
+          }
+        }
+      ]
+    },
+    {
+      "id": "screensaver_on",
+      "title": {
+        "en": "Activate screensaver"
+      }
+    },
+    {
+      "id": "screensaver_off",
+      "title": {
+        "en": "Deactivate screensaver"
+      }
+    },
+    {
+      "id": "wake_device",
+      "title": {
+        "en": "Wake device"
+      }
+    },
+    {
+      "id": "stop_audio",
+      "title": {
+        "en": "Stop audio"
+      }
+    },
+    {
+      "id": "play_beep",
+      "title": {
+        "en": "Play beep"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "id": "screen_is_on",
+      "title": {
+        "en": "Screen is on"
+      }
+    },
+    {
+      "id": "battery_below",
+      "title": {
+        "en": "Battery level is below"
+      },
+      "titleFormatted": {
+        "en": "Battery level is below [[value]]%"
+      },
+      "args": [
+        {
+          "name": "value",
+          "type": "number",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "placeholder": {
+            "en": "Battery %"
+          }
+        }
+      ]
+    }
+  ]
+}

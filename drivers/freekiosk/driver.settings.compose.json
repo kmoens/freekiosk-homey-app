@@ -1,0 +1,65 @@
+[
+  {
+    "id": "ip",
+    "type": "text",
+    "label": {
+      "en": "IP address"
+    },
+    "value": "",
+    "hint": {
+      "en": "IP address of the FreeKiosk device"
+    },
+    "highlight": true
+  },
+  {
+    "id": "port",
+    "type": "number",
+    "label": {
+      "en": "Port"
+    },
+    "value": 8080,
+    "min": 1,
+    "max": 65535,
+    "units": {
+      "en": "Port"
+    },
+    "highlight": true
+  },
+  {
+    "id": "apiKey",
+    "type": "password",
+    "label": {
+      "en": "API key"
+    },
+    "value": "",
+    "hint": {
+      "en": "Optional API key if your FreeKiosk instance requires authentication"
+    },
+    "highlight": true
+  },
+  {
+    "id": "refreshRate",
+    "type": "number",
+    "label": {
+      "en": "Refresh rate"
+    },
+    "value": 60,
+    "min": 5,
+    "max": 3600,
+    "units": {
+      "en": "seconds"
+    },
+    "highlight": true
+  },
+  {
+    "id": "cameraStreamUrl",
+    "type": "text",
+    "label": {
+      "en": "Camera stream URL"
+    },
+    "value": "",
+    "hint": {
+      "en": "Optional full URL to the camera stream, e.g. https://example.com/api/camera/stream. Leave empty to use the device's local IP and port."
+    }
+  }
+]

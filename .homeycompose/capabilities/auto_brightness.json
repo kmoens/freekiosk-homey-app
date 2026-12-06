@@ -1,0 +1,15 @@
+{
+  "type": "boolean",
+  "title": {
+    "en": "Automatic brightness"
+  },
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "titleTrue": {
+    "en": "Enabled"
+  },
+  "titleFalse": {
+    "en": "Disabled"
+  }
+}
