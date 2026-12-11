@@ -542,7 +542,8 @@
       },
       "titleFalse": {
         "en": "Disabled"
-      }
+      },
+      "icon": "/assets/icons/auto_brightness.svg"
     },
     "battery_charging": {
       "type": "boolean",
@@ -557,7 +558,8 @@
       },
       "titleFalse": {
         "en": "Not charging"
-      }
+      },
+      "icon": "/assets/icons/battery_charging.svg"
     },
     "beep_button": {
       "type": "boolean",
@@ -567,7 +569,8 @@
       "getable": false,
       "setable": true,
       "uiComponent": "button",
-      "uiQuickAction": true
+      "uiQuickAction": true,
+      "icon": "/assets/icons/beep_button.svg"
     },
     "clear_cache_button": {
       "type": "boolean",
@@ -577,7 +580,8 @@
       "getable": false,
       "setable": true,
       "uiComponent": "button",
-      "uiQuickAction": true
+      "uiQuickAction": true,
+      "icon": "/assets/icons/clear_cache_button.svg"
     },
     "current_url": {
       "type": "string",
@@ -596,7 +600,8 @@
       "getable": false,
       "setable": true,
       "uiComponent": "button",
-      "uiQuickAction": true
+      "uiQuickAction": true,
+      "icon": "/assets/icons/reload_webview_button.svg"
     },
     "screensaver_active": {
       "type": "boolean",
@@ -611,7 +616,8 @@
       },
       "titleFalse": {
         "en": "Inactive"
-      }
+      },
+      "icon": "/assets/icons/screensaver_active.svg"
     },
     "stop_audio_button": {
       "type": "boolean",
@@ -621,7 +627,8 @@
       "getable": false,
       "setable": true,
       "uiComponent": "button",
-      "uiQuickAction": true
+      "uiQuickAction": true,
+      "icon": "/assets/icons/stop_audio_button.svg"
     },
     "wake_button": {
       "type": "boolean",
@@ -631,7 +638,8 @@
       "getable": false,
       "setable": true,
       "uiComponent": "button",
-      "uiQuickAction": true
+      "uiQuickAction": true,
+      "icon": "/assets/icons/wake_button.svg"
     }
   }
 }

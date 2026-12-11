@@ -11,5 +11,6 @@
   },
   "titleFalse": {
     "en": "Disabled"
-  }
+  },
+  "icon": "/assets/icons/auto_brightness.svg"
 }
