@@ -11,5 +11,6 @@
   },
   "titleFalse": {
     "en": "Not charging"
-  }
+  },
+  "icon": "/assets/icons/battery_charging.svg"
 }

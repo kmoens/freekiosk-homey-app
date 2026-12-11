@@ -11,5 +11,6 @@
   },
   "titleFalse": {
     "en": "Inactive"
-  }
+  },
+  "icon": "/assets/icons/screensaver_active.svg"
 }

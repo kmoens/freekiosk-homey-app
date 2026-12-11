@@ -6,5 +6,6 @@
   "getable": false,
   "setable": true,
   "uiComponent": "button",
-  "uiQuickAction": true
+  "uiQuickAction": true,
+  "icon": "/assets/icons/reload_webview_button.svg"
 }
